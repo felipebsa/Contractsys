@@ -10,10 +10,10 @@
 - Address registration (location and ZIP code), rent value and move-in date
 - File upload linked to contracts (PDF, DOCX, DOC)
 - Direct file download from the system
-- Full contract listing
+- Full contract listing, sorted by client name or rent value
 - Data persistence with SQLite
 - Web interface with Flask and Jinja2 templates
-- User authentication (login/logout)
+- User sign-up, login and logout, with hashed passwords
 
 ---
 
@@ -23,6 +23,7 @@
 |--------------|--------------------------------|
 | Python 3     | Back-end and application logic |
 | Flask        | Web framework                  |
+| Flask-Login  | Login and user session         |
 | SQLite       | Local database                 |
 | Jinja2       | Dynamic HTML templates         |
 | HTML / CSS   | User interface                 |
@@ -63,7 +64,7 @@ venv\Scripts\activate
 source venv/bin/activate
 
 # 3. Install dependencies
-pip install flask
+pip install flask flask-login
 
 # 4. Run the application
 python app.py
@@ -78,9 +79,12 @@ Access at: **http://127.0.0.1:5000**
 | Route              | Method     | Description                        |
 |--------------------|------------|------------------------------------|
 | `/`                | GET        | Home page                          |
-| `/cadastrar`       | GET / POST | Contract registration form         |
-| `/listar`          | GET        | List all contracts                 |
-| `/status`          | GET        | Contract status view               |
+| `/registrar`       | GET / POST | Create a user                      |
+| `/login`           | GET / POST | Log in                             |
+| `/logout`          | GET        | Log out                            |
+| `/cadastrar`       | GET / POST | Contract registration form (login required) |
+| `/listar`          | GET        | List all contracts (login required). `?order=` takes `alph`, `value_asc` or `value_desc` |
+| `/status`          | GET        | Contract status view (login required) |
 | `/download/<id>`   | GET        | Download file linked to a contract |
 
 ---
@@ -99,6 +103,12 @@ CREATE TABLE contracts (
     email       TEXT,
     file_path   TEXT
 );
+
+CREATE TABLE users (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    username      TEXT NOT NULL,
+    user_password TEXT NOT NULL   -- hashed
+);
 ```
 
 ---
@@ -106,5 +116,5 @@ CREATE TABLE contracts (
 ## Upcoming Improvements
 
 - [ ] Payment status per contract
-- [ ] Filters and search in contract listing
+- [ ] Search in contract listing
 - [ ] Input data validation and protection
