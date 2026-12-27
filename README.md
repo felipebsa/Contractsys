@@ -4,6 +4,22 @@
 
 ---
 
+## About this project
+
+This was one of my first projects, written by hand and without AI. I keep the code as it was, mistakes included, to show where I started.
+
+What I would do differently today:
+
+- Require login on `/download/<id>`, which is open to anyone
+- Restrict sign-up and show each user only their own contracts
+- Validate the name of uploaded files before saving them
+- Load the secret key from an environment variable instead of the code
+- Turn off Flask debug mode outside development
+
+Because of these points, run it only locally and with fake data.
+
+---
+
 ## Features
 
 - Contract registration with client details (name, CPF, email)
